@@ -1,0 +1,51 @@
+interface SmartDevice {
+    void turnOn();
+    void turnOff();
+}
+class SmartPhone implements SmartDevice {
+    private String brand;
+
+    public SmartPhone(String brand) {
+        this.brand = brand;
+    }
+
+    @Override
+    public void turnOn() {
+        System.out.println(brand + " SmartPhone is now ON.");
+    }
+
+    @Override
+    public void turnOff() {
+        System.out.println(brand + " SmartPhone is now OFF.");
+    }
+}
+class SmartTV implements SmartDevice {
+    private String brand;
+
+    public SmartTV(String brand) {
+        this.brand = brand;
+    }
+    @Override
+    public void turnOn() {
+        System.out.println(brand + " SmartTV is now ON.");
+    }
+    @Override
+    public void turnOff() {
+        System.out.println(brand + " SmartTV is now OFF.");
+    }
+}
+public class Smartdev{
+    public static void main(String[] args) {
+        SmartPhone phone = new SmartPhone("Redmi");
+        SmartTV tv = new SmartTV("Panasonic");
+
+        System.out.println(" SmartPhone");
+        phone.turnOn();
+        phone.turnOff();
+
+        System.out.println("SmartTV ");
+        tv.turnOn();
+        tv.turnOff();
+    }
+}
+
