@@ -1,0 +1,31 @@
+class Accounts {
+    double amount;
+    void transaction(double amount) {
+        this.amount=amount;
+        System.out.println(amount +"amount");
+    }
+}
+class DepositAccount extends Accounts {
+    @Override
+    void transaction(double amount) {
+
+        System.out.println("Depositing amount: " + amount);
+    }
+}
+class LoanAccount extends Accounts {
+    @Override
+    void transaction(double amount) {
+
+        System.out.println("Paying loan amount: " + amount);
+    }
+}
+public class bankingtransanction {
+    public static void main(String[] args) {
+        DepositAccount deposit = new DepositAccount();
+        LoanAccount loan = new LoanAccount();
+        System.out.println(" Deposit Transaction ");
+        deposit.transaction(5000);
+        System.out.println("Loan Transaction");
+        loan.transaction(3000);
+    }
+}
