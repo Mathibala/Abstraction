@@ -1,0 +1,70 @@
+abstract class Employee {
+     String name;
+    int employeeId;
+
+    public Employee(String name, int employeeId) {
+        this.name = name;
+        this.employeeId = employeeId;
+    }
+
+    abstract double calculateSalary();
+    abstract void displayDetails();
+}
+class FullTimeEmployee extends Employee {
+    private double monthlySalary;
+
+    public FullTimeEmployee(String name, int employeeId, double monthlySalary) {
+        super(name, employeeId);
+        this.monthlySalary = monthlySalary;
+    }
+
+    @Override
+    double calculateSalary() {
+        return monthlySalary;
+    }
+
+    @Override
+    void displayDetails() {
+        System.out.println("Employee Type: Full-Time");
+        System.out.println("Name: " + name);
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Monthly Salary: ₹" + calculateSalary());
+    }
+}
+class PartTimeEmployee extends Employee {
+     int hoursWorked;
+    double ratePerHour;
+
+    public PartTimeEmployee(String name, int employeeId, int hoursWorked, double ratePerHour) {
+        super(name, employeeId);
+        this.hoursWorked = hoursWorked;
+        this.ratePerHour = ratePerHour;
+    }
+
+    @Override
+    double calculateSalary() {
+        return hoursWorked * ratePerHour; // pay based on hours
+    }
+
+    @Override
+    void displayDetails() {
+        System.out.println("Employee Type: Part-Time");
+        System.out.println("Name: " + name);
+        System.out.println("Employee ID: " + employeeId);
+        System.out.println("Hours Worked: " + hoursWorked);
+        System.out.println("Rate per Hour: ₹" + ratePerHour);
+        System.out.println("Total Salary: ₹" + calculateSalary());
+    }
+}
+public class Employeesalary {
+    public static void main(String[] args) {
+        FullTimeEmployee fte = new FullTimeEmployee("Aravindh", 101, 40000.0);
+        PartTimeEmployee pte = new PartTimeEmployee("Kalyani", 202, 80, 250.0);
+
+        System.out.println("Full-Time Employee ");
+        fte.displayDetails();
+
+        System.out.println(" Part-Time Employee ");
+        pte.displayDetails();
+    }
+}
