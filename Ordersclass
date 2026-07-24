@@ -1,0 +1,42 @@
+// Parent class
+class Order {
+    public double calculateDeliveryCharge() {
+        return 0.0;
+    }
+}
+class OnlineOrder extends Order {
+    String dish;
+    int orderAmount;
+OnlineOrder(String dish,int orderAmount ){
+    this.orderAmount=orderAmount;
+    this.dish=dish;
+
+}
+   // @Override
+    public double calculateDeliveryCharge() {
+        return 50 + (orderAmount * 0.05);
+    }
+}
+
+class RestaurantOrder extends Order {
+   String dish;
+   int kilometer;
+   RestaurantOrder(String dish,int kilometer){
+       this.dish=dish;
+       this.kilometer=kilometer;
+   }
+   // @Override
+    public double calculateDeliveryCharge() {
+        return kilometer* 12;
+    }
+}
+public class orders {
+    public static void main(String[] args) {
+        OnlineOrder online = new OnlineOrder("briyani",200);
+        RestaurantOrder restaurant = new RestaurantOrder("briyani",2);
+        System.out.println(" Online Order ");
+       System.out.println( "Deliver charge "+ online.calculateDeliveryCharge());
+        System.out.println(" Restaurant Order ");
+        System.out.println("Restaurant Delivery charge "+ restaurant.calculateDeliveryCharge());
+    }
+}
