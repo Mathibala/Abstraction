@@ -1,0 +1,61 @@
+class Per {
+     String name;
+     int age;
+
+    public Per(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public void displayDetails() {
+        System.out.println("Name: " + name);
+        System.out.println("Age: " + age);
+    }
+}
+class Student extends Per {
+     String course;
+     int rollNumber;
+
+    public Student(String name, int age, String course, int rollNumber) {
+        super(name, age);
+        this.course = course;
+        this.rollNumber = rollNumber;
+    }
+
+    public void displayStudentInfo() {
+        System.out.println(" Student Information ");
+        displayDetails();
+        System.out.println("Course: " + course);
+        System.out.println("Roll Number: " + rollNumber);
+    }
+}
+
+class Teacher extends Per {
+    private String subject;
+    private double salary;
+
+    public Teacher(String name, int age, String subject, double salary) {
+        super(name, age);
+        this.subject = subject;
+        this.salary = salary;
+    }
+
+    public void displayTeacherInfo() {
+        System.out.println(" Teacher Information ");
+        displayDetails();
+        System.out.println("Subject: " + subject);
+        System.out.println("Salary: ₹" + salary);
+    }
+}
+
+public class CollegeManagement {
+    public static void main(String[] args) {
+        Student s = new Student("Arun", 20, "Computer Science", 101);
+        Teacher t = new Teacher("Dr. Meena", 40, "Java Programming", 55000);
+
+        System.out.println(" College Management System ");
+        s.displayStudentInfo();
+        System.out.println();
+        t.displayTeacherInfo();
+    }
+}
