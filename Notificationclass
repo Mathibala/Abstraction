@@ -1,0 +1,36 @@
+class Notification {
+    void send() {
+        System.out.println("Sending a generic notification...");
+    }
+}
+class EmailNotification extends Notification {
+
+
+    @Override
+    void send() {
+        System.out.println("Message overidding in EmailNotification " );
+    }
+}
+class SMSNotification extends Notification {
+
+    @Override
+    void send() {
+        System.out.println("Message overriding in SMS Notification");
+    }
+}
+class PushNotification extends Notification {
+    @Override
+    void send() {
+        System.out.println("Message overriding in Sending Push Notification: " );
+    }
+}
+public class Notifications {
+    public static void main(String[] args) {
+        EmailNotification email = new EmailNotification();
+        SMSNotification sms = new SMSNotification();
+        PushNotification push = new PushNotification();
+        email.send();
+        sms.send();
+        push.send();
+    }
+}
