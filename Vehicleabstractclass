@@ -1,0 +1,69 @@
+abstract class Vehicle {
+    protected String brand;
+    public Vehicle(String brand) {
+
+        this.brand = brand;
+    }
+    abstract void start();
+    abstract void stop();
+}
+class Car extends Vehicle {
+    public Car(String brand) {
+        super(brand);
+    }
+    @Override
+    void start() {
+        System.out.println(brand + " Car is starting...");
+    }
+    @Override
+    void stop() {
+        System.out.println(brand + " Car is stopping...");
+    }
+}
+class Bus extends Vehicle {
+    public Bus(String brand) {
+        super(brand);
+    }
+
+    @Override
+    void start() {
+        System.out.println(brand + " Bus is starting...");
+    }
+
+    @Override
+    void stop() {
+        System.out.println(brand + " Bus is stopping...");
+    }
+}
+
+class Bike extends Vehicle {
+    public Bike(String brand) {
+        super(brand);
+    }
+    @Override
+    void start() {
+        System.out.println(brand + " Bike is starting...");
+    }
+
+    @Override
+    void stop() {
+        System.out.println(brand + " Bike is stopping...");
+    }
+}
+
+public class Vehicleabstract {
+    public static void main(String[] args) {
+        Car car = new Car("Toyota");
+        Bus bus = new Bus("Tata");
+        Bike bike = new Bike("Yamaha");
+        System.out.println(" Car ");
+        car.start();
+        car.stop();
+        System.out.println(" Bus ");
+        bus.start();
+        bus.stop();
+        System.out.println(" Bike");
+        bike.start();
+        bike.stop();
+    }
+}
