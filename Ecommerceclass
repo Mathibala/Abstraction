@@ -1,0 +1,70 @@
+// Parent class
+class Users {
+     String name;
+     String email;
+
+    public Users(String name, String email) {
+        this.name = name;
+        this.email = email;
+    }
+
+    public void displayUserDetails() {
+        System.out.println("Name: " + name);
+        System.out.println("Email: " + email);
+    }
+}
+
+class Customer extends Users {
+     double purchaseAmount;
+
+    public Customer(String name, String email, double purchaseAmount) {
+        super(name, email);
+        this.purchaseAmount = purchaseAmount;
+    }
+
+    public double calculateDiscount() {
+        return purchaseAmount * 0.05;
+    }
+
+    public void displayPurchaseDetails() {
+        displayUserDetails();
+        System.out.println("Purchase Amount: ₹" + purchaseAmount);
+        System.out.println("Discount: ₹" + calculateDiscount());
+        System.out.println("Final Amount: ₹" + (purchaseAmount - calculateDiscount()));
+    }
+}
+
+class PremiumCustomer extends Customer {
+    private double premiumDiscountRate;
+
+    public PremiumCustomer(String name, String email, double purchaseAmount, double premiumDiscountRate) {
+        super(name, email, purchaseAmount);
+        this.premiumDiscountRate = premiumDiscountRate;
+    }
+
+    @Override
+    public double calculateDiscount() {
+        return purchaseAmount * premiumDiscountRate / 100;
+    }
+
+    @Override
+    public void displayPurchaseDetails() {
+        displayUserDetails();
+        System.out.println("Purchase Amount: ₹" + purchaseAmount);
+        System.out.println("Premium Discount Rate: " + premiumDiscountRate + "%");
+        System.out.println("Discount: ₹" + calculateDiscount());
+        System.out.println("Final Amount: ₹" + (purchaseAmount - calculateDiscount()));
+    }
+}
+
+public class EcommerceApp {
+    public static void main(String[] args) {
+        System.out.println(" Regular Customer ");
+        Customer c1 = new Customer("Arun", "arun@gmail.com", 5000);
+        c1.displayPurchaseDetails();
+
+        System.out.println(" Premium Customer ");
+        PremiumCustomer c2 = new PremiumCustomer("Meena", "meena@gmail.com", 8000, 15);
+        c2.displayPurchaseDetails();
+    }
+}
