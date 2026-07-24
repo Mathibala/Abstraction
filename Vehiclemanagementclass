@@ -1,0 +1,91 @@
+// Parent class
+class Vehicles {
+    String brand;
+     String model;
+    int year;
+
+    public Vehicles(String brand, String model, int year) {
+        this.brand = brand;
+        this.model = model;
+        this.year = year;
+    }
+
+    public void startVehicle() {
+        System.out.println(brand + " " + model + " is starting...");
+    }
+
+    public double calculateMileage() {
+        return 0;
+    }
+
+    public void displaySpecifications() {
+        System.out.println("Brand: " + brand);
+        System.out.println("Model: " + model);
+        System.out.println("Year: " + year);
+    }
+}
+
+
+class Cars extends Vehicles {
+    protected double fuelEfficiency; // km per litre
+
+    public Cars(String brand, String model, int year, double fuelEfficiency) {
+        super(brand, model, year);
+        this.fuelEfficiency = fuelEfficiency;
+    }
+
+    @Override
+    public double calculateMileage() {
+        return fuelEfficiency;
+    }
+
+    @Override
+    public void displaySpecifications() {
+        System.out.println("---- Car Specifications ----");
+        super.displaySpecifications();
+        System.out.println("Fuel Efficiency: " + fuelEfficiency + " km/l");
+    }
+}
+
+class ElectricCar extends Cars {
+    private double batteryCapacity; // in kWh
+    private double rangePerCharge;  // in km
+
+    public ElectricCar(String brand, String model, int year, double batteryCapacity, double rangePerCharge) {
+        super(brand, model, year, 0); // fuelEfficiency not applicable
+        this.batteryCapacity = batteryCapacity;
+        this.rangePerCharge = rangePerCharge;
+    }
+
+    @Override
+    public double calculateMileage() {
+        return rangePerCharge / batteryCapacity; // km per kWh
+    }
+
+    @Override
+    public void displaySpecifications() {
+        System.out.println(" Electric Car Specifications");
+        super.displaySpecifications();
+        System.out.println("Battery Capacity: " + batteryCapacity + " kWh");
+        System.out.println("Range per Charge: " + rangePerCharge + " km");
+        System.out.println("Mileage (km per kWh): " + calculateMileage());
+    }
+}
+
+public class VehicleManagement {
+    public static void main(String[] args) {
+        System.out.println(" Vehicle Management System ");
+
+        Cars car = new Cars("Toyota", "Innova", 2022, 15);
+        ElectricCar eCar = new ElectricCar("Tesla", "Model 3", 2025, 75, 500);
+
+        System.out.println(" Car ");
+        car.startVehicle();
+        car.displaySpecifications();
+        System.out.println("Mileage: " + car.calculateMileage() + " km/l");
+
+        System.out.println(" Electric Car");
+        eCar.startVehicle();
+        eCar.displaySpecifications();
+    }
+}
